@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Scam Check Settings</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; padding: 20px; max-width: 720px; }
+    .card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 16px; }
+    label { display:block; font-weight: 650; margin-top: 12px; }
+    input { width: 100%; padding: 10px; margin-top: 6px; border-radius: 10px; border: 1px solid #ccc; }
+    button { margin-top: 14px; padding: 10px 14px; border-radius: 10px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+    .row { display:flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .status { margin-top: 10px; font-size: 12px; color: #0b6; }
+    .warn { color: #c60; }
+    .tiny { font-size: 12px; color: #666; margin-top: 8px; line-height: 1.35; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+  </style>
+</head>
+<body>
+  <h2>Scam Check Settings</h2>
+
+  <div class="card">
+    <div class="tiny">
+      Keys are saved locally in your browser via <span class="mono">chrome.storage.local</span>.
+      They are not hardcoded into the extension files.
+    </div>
+
+    <label for="sbKey">Google Safe Browsing API Key</label>
+    <input id="sbKey" type="password" placeholder="Paste Safe Browsing key…" autocomplete="off" />
+
+    <label for="vtKey">VirusTotal API Key</label>
+    <input id="vtKey" type="password" placeholder="Paste VirusTotal key…" autocomplete="off" />
+
+    <div class="row">
+      <button id="saveBtn">Save Keys</button>
+      <button id="clearBtn">Clear Keys</button>
+      <button id="toggleBtn">Show</button>
+    </div>
+
+    <div id="status" class="status"></div>
+    <div id="hint" class="tiny warn"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

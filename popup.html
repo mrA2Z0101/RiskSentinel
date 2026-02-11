@@ -1,0 +1,464 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>RiskSentinel</title>
+    <style>
+      :root{
+        --bg:#0b0f16;
+        --panel:#0f1623;
+        --panel2:#0c1220;
+        --border:rgba(255,255,255,.08);
+        --muted:rgba(255,255,255,.62);
+        --text:rgba(255,255,255,.92);
+        --teal:#22f2c6;
+        --teal2:#2ee7ff;
+        --red:#ff3b3b;
+        --shadow: 0 10px 30px rgba(0,0,0,.45);
+        --radius:14px;
+      }
+
+      *{ box-sizing:border-box; }
+      body{
+        margin:0;
+        width: 392px;
+        padding: 12px;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        background:
+          radial-gradient(900px 420px at 10% -10%, rgba(34,242,198,.14), transparent 55%),
+          radial-gradient(780px 420px at 110% 20%, rgba(46,231,255,.10), transparent 55%),
+          radial-gradient(900px 500px at 50% 120%, rgba(255,59,59,.06), transparent 60%),
+          var(--bg);
+        color: var(--text);
+      }
+
+      .card{
+        background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+
+      .header{
+        display:flex;
+        align-items:center;
+        gap:10px;
+      }
+
+      .logo{
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: rgba(34,242,198,.10);
+        border: 1px solid rgba(34,242,198,.25);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        overflow:hidden;
+      }
+      .logo img{
+        width: 30px;
+        height: 30px;
+        display:block;
+      }
+
+      .brand{
+        display:flex;
+        flex-direction:column;
+        min-width:0;
+      }
+      .brand .name{
+        font-weight: 900;
+        letter-spacing:.3px;
+        line-height: 1.1;
+      }
+      .brand .sub{
+        color: var(--muted);
+        font-size: 12px;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+      }
+
+      .domain{
+        margin-top: 10px;
+        font-weight: 850;
+        letter-spacing: .2px;
+        word-break: break-all;
+        font-size: 13px;
+      }
+      .url{
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 11px;
+        word-break: break-all;
+      }
+
+      .hero{
+        display:flex;
+        align-items:flex-end;
+        justify-content:space-between;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .scoreWrap{
+        display:flex;
+        align-items:baseline;
+        gap:10px;
+      }
+
+      .score{
+        font-size: 34px;
+        font-weight: 950;
+        letter-spacing: .5px;
+      }
+
+      .pills{
+        display:flex;
+        flex-direction:column;
+        gap:6px;
+        align-items:flex-start;
+        padding-bottom: 4px;
+      }
+
+      .pill{
+        display:inline-flex;
+        align-items:center;
+        gap:7px;
+        border-radius: 999px;
+        border:1px solid var(--border);
+        padding: 4px 10px;
+        font-size: 12px;
+        color: var(--text);
+        background: rgba(255,255,255,.03);
+      }
+      .dot{
+        width: 7px;
+        height: 7px;
+        border-radius: 99px;
+        background: var(--teal);
+        box-shadow: 0 0 12px rgba(34,242,198,.55);
+      }
+      .dot.red{
+        background: var(--red);
+        box-shadow: 0 0 12px rgba(255,59,59,.45);
+      }
+
+      .pill.ok { border-color: rgba(34,242,198,.30); }
+      .pill.warn { border-color: rgba(255,180,0,.30); }
+      .pill.bad { border-color: rgba(255,59,59,.30); }
+
+      .status{
+        margin-top: 8px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .btnRow{
+        display:grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      button{
+        border-radius: 12px;
+        padding: 9px 10px;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,.02);
+        color: var(--text);
+        font-weight: 700;
+        letter-spacing:.2px;
+      }
+
+      button:hover{
+        border-color: rgba(34,242,198,.22);
+        box-shadow: 0 0 0 2px rgba(34,242,198,.10) inset;
+      }
+
+      button.primary{
+        background: linear-gradient(180deg, rgba(34,242,198,.20), rgba(34,242,198,.08));
+        border-color: rgba(34,242,198,.30);
+      }
+
+      button.ghost{
+        background: rgba(255,255,255,.015);
+      }
+
+      button.danger{
+        background: rgba(255,59,59,.07);
+        border-color: rgba(255,59,59,.25);
+      }
+
+      button:disabled { opacity: .6; cursor: not-allowed; }
+
+      .sectionTitle{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:10px;
+        margin-bottom: 8px;
+      }
+
+      .sectionTitle b{
+        font-weight: 900;
+        letter-spacing:.2px;
+      }
+
+      .hint{
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      ul{
+        margin: 0;
+        padding-left: 18px;
+      }
+      li{
+        margin: 6px 0;
+        font-size: 12px;
+        line-height: 1.25;
+        color: rgba(255,255,255,.88);
+      }
+
+      .mono{
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      }
+
+      .kv{
+        display:grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        padding: 7px 0;
+        border-top: 1px dashed rgba(255,255,255,.08);
+        font-size: 12px;
+      }
+      .kv:first-child{ border-top: none; padding-top: 0; }
+      .kv b{ color: rgba(255,255,255,.92); }
+      .kv span{ color: rgba(255,255,255,.78); }
+
+      details{
+        border: 1px solid rgba(255,255,255,.06);
+        border-radius: 12px;
+        background: rgba(0,0,0,.10);
+        padding: 10px;
+      }
+
+      summary{
+        cursor:pointer;
+        font-weight: 900;
+        letter-spacing:.2px;
+        list-style: none;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:10px;
+      }
+      summary::-webkit-details-marker{ display:none; }
+
+      .chev{
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .error{
+        margin-top: 8px;
+        color: #ff8a8a;
+        font-size: 12px;
+      }
+
+      .links a{
+        display:block;
+        margin: 6px 0;
+        color: rgba(46,231,255,.92);
+        text-decoration:none;
+        font-size: 12px;
+        word-break: break-all;
+      }
+      .links a:hover{ text-decoration: underline; }
+
+      .chipRow{ margin-top: 8px; }
+      .chip{
+        display:inline-block;
+        font-size: 11px;
+        border: 1px solid rgba(255,255,255,.10);
+        border-radius: 999px;
+        padding: 3px 9px;
+        margin: 5px 6px 0 0;
+        color: rgba(255,255,255,.80);
+        background: rgba(255,255,255,.02);
+      }
+
+      .targets{
+        margin-top: 8px;
+        max-height: 180px;
+        overflow:auto;
+        border-top: 1px dashed rgba(255,255,255,.08);
+        padding-top: 8px;
+      }
+      .target{
+        padding: 8px 0;
+        border-top: 1px dashed rgba(255,255,255,.08);
+      }
+      .target:first-child{ border-top:none; padding-top:0; }
+
+      .target a{
+        display:block;
+        color: rgba(34,242,198,.95);
+        font-size: 11px;
+        word-break: break-all;
+        text-decoration:none;
+      }
+      .target a:hover{ text-decoration: underline; }
+
+      .history{
+        max-height: 170px;
+        overflow:auto;
+        border-top: 1px dashed rgba(255,255,255,.08);
+        padding-top: 8px;
+      }
+      .historyItem{
+        border-top: 1px dashed rgba(255,255,255,.08);
+        padding: 8px 0;
+      }
+      .historyItem:first-child{ border-top:none; padding-top:0; }
+      .historyItem .t{ font-size: 12px; font-weight: 800; }
+      .historyItem .s{ font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <div class="card">
+      <div class="header">
+        <div class="logo" title="RiskSentinel">
+          <!-- Optional: drop your icon file in /icons/icon48.png and update path if needed -->
+          <img src="icons/icon48.png" alt="RiskSentinel icon" onerror="this.style.display='none'">
+        </div>
+        <div class="brand">
+          <div class="name">RiskSentinel</div>
+          <div class="sub">Website Risk & Scam Detector</div>
+        </div>
+      </div>
+
+      <div class="domain" id="domain">…</div>
+      <div class="url" id="url">…</div>
+
+      <div class="hero">
+        <div class="scoreWrap">
+          <div class="score" id="score">—</div>
+        </div>
+        <div class="pills">
+          <span class="pill" id="label"><span class="dot"></span><span>—</span></span>
+          <span class="pill" id="confidence"><span class="dot red"></span><span>—</span></span>
+        </div>
+      </div>
+
+      <div class="status" id="status"></div>
+
+      <div class="btnRow">
+        <button class="primary" id="runBtn">Run</button>
+        <button class="ghost" id="optionsBtn">Options</button>
+        <button class="danger" id="clearHistoryBtn">Clear</button>
+      </div>
+
+      <div class="error" id="error"></div>
+    </div>
+
+    <!-- TOP RISKS -->
+    <div class="card">
+      <div class="sectionTitle">
+        <b>Top Red Flags</b>
+        <span class="hint" id="diversity">—</span>
+      </div>
+      <ul id="top3"></ul>
+    </div>
+
+    <!-- LEGIT REASONS -->
+    <div class="card">
+      <div class="sectionTitle">
+        <b>Why It Might Be Legit</b>
+        <span class="hint">Trust offsets</span>
+      </div>
+      <ul id="legitReasons"></ul>
+    </div>
+
+    <!-- LINKS (NEW) -->
+    <div class="card">
+      <div class="sectionTitle">
+        <b>Links</b>
+        <span class="hint">Project & Creator</span>
+      </div>
+
+      <div class="links">
+        <a id="githubLink" target="_blank" rel="noreferrer noopener">GitHub Repository</a>
+        <a id="linkedinLink" target="_blank" rel="noreferrer noopener">Creator on LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- DETAILS (COLLAPSIBLE) -->
+    <div class="card">
+      <details>
+        <summary>
+          <span>Details</span>
+          <span class="chev">Toggle ▾</span>
+        </summary>
+
+        <div class="kv"><b>Domain age</b><span id="age">—</span></div>
+        <div class="kv"><b>HTTPS</b><span id="https">—</span></div>
+        <div class="kv"><b>Cert history</b><span id="certs">—</span></div>
+        <div class="kv"><b>Reputation</b><span id="reputation">—</span></div>
+        <div class="kv"><b>On-page signals</b><span id="contentChecks">—</span></div>
+
+        <div style="margin-top:10px;">
+          <details>
+            <summary>
+              <span>All Findings</span>
+              <span class="chev">Toggle ▾</span>
+            </summary>
+            <ul id="findings" style="margin-top:8px;"></ul>
+          </details>
+        </div>
+
+        <div style="margin-top:10px;">
+          <details id="checkoutDetails">
+            <summary>
+              <span>Checkout & Links</span>
+              <span class="chev">Toggle ▾</span>
+            </summary>
+
+            <div class="chipRow" id="checkoutChips"></div>
+            <div class="targets" id="checkoutTargets"></div>
+          </details>
+        </div>
+
+        <div style="margin-top:10px;">
+          <details>
+            <summary>
+              <span>Research Links</span>
+              <span class="chev">Toggle ▾</span>
+            </summary>
+            <div class="links" id="links" style="margin-top:8px;"></div>
+          </details>
+        </div>
+
+        <div style="margin-top:10px;">
+          <details>
+            <summary>
+              <span>History</span>
+              <span class="chev">Toggle ▾</span>
+            </summary>
+            <div class="history" id="history"></div>
+          </details>
+        </div>
+      </details>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
