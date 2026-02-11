@@ -1,3 +1,7 @@
+<div align="center">
+  <img width="500" height="500" alt="logo" src="https://github.com/user-attachments/assets/9fd21306-0665-4dc4-9011-f0ee6c082dbd" />
+</div>
+
 # 🛡️ RiskSentinel — Real-Time Scam & Website Risk Detector
 
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
